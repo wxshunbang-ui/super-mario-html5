@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超级玛丽</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+}
+canvas {
+  border: 2px solid #333;
+  image-rendering: pixelated;
+}
+#ui-overlay {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  gap: 40px;
+  text-shadow: 2px 2px 0 #000;
+  z-index: 10;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div id="ui-overlay">
+  <span>MARIO: <span id="score">000000</span></span>
+  <span>COINS: <span id="coins">0</span></span>
+  <span>WORLD: 1-1</span>
+  <span>TIME: <span id="time">400</span></span>
+  <span>LIVES: <span id="lives">3</span></span>
+</div>
+<canvas id="game"></canvas>
+<script src="game.js"></script>
+</body>
+</html>
